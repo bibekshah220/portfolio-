@@ -8,10 +8,6 @@ import { useRouter } from "next/router";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { pageTransition } from "@/utils/AnimationVarients";
 
-const CursorTrail = dynamic(() => import("@/components/common/CursorTrail"), {
-  ssr: false,
-});
-
 // Below the fold of the critical path — the grid is decorative, so it loads
 // after the page is interactive.
 const GridBackground = dynamic(
@@ -36,7 +32,6 @@ export default function App({ Component, pageProps }) {
       </Head>
       <MotionConfig reducedMotion="user">
         <GridBackground />
-        <CursorTrail />
         <AnimatePresence
           mode="wait"
           initial={false}
